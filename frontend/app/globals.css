@@ -67,7 +67,7 @@
 
   /* Skip to content link (accessibility) */
   .skip-to-content {
-    @apply absolute -top-12 left-4 z-[60] bg-accent-primary text-race-bg px-4 py-2 rounded-b-lg font-mono text-data-sm font-semibold;
+    @apply absolute -top-12 left-4 z-[60] bg-accent-primary text-race-bg px-4 py-2 rounded-b-lg font-sans text-data-sm font-semibold;
     transition: top 0.2s var(--ease-out-expo);
   }
 
@@ -77,44 +77,33 @@
 
   /* Header bar */
   .header-bar {
-    background: linear-gradient(180deg, rgba(19, 19, 22, 0.92) 0%, rgba(19, 19, 22, 0.85) 100%);
-    box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.03), 0 4px 16px rgba(0, 0, 0, 0.3);
+    @apply bg-race-surface;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   }
 
-  /* Status pill */
+  /* Status chip -- one treatment for connection and model state */
   .status-pill {
-    @apply px-2.5 py-1 rounded-full bg-race-card/60 border border-race-border/40;
+    @apply px-2 py-1 rounded-md border border-race-border/60 bg-race-card/40;
   }
 
-  /* Panel -- glassmorphism with inner highlight */
+  /* Panel -- flat raised surface, depth from the surface step and a hairline */
   .panel {
-    @apply bg-race-card/90 border border-race-border/60 rounded-panel overflow-hidden;
-    box-shadow:
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.03),
-      0 1px 3px rgba(0, 0, 0, 0.2),
-      0 4px 12px rgba(0, 0, 0, 0.1);
-    backdrop-filter: blur(8px);
-    transition: box-shadow 0.3s var(--ease-out-expo), border-color 0.3s var(--ease-out-expo);
+    @apply bg-race-card border border-race-border/70 rounded-panel overflow-hidden;
+    transition: border-color 0.2s var(--ease-out-expo);
   }
 
   .panel:hover {
-    border-color: rgba(38, 38, 46, 0.9);
-    box-shadow:
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.04),
-      0 2px 6px rgba(0, 0, 0, 0.25),
-      0 8px 24px rgba(0, 0, 0, 0.15);
+    border-color: rgba(255, 255, 255, 0.1);
   }
 
   /* Panel header */
   .panel-header {
-    @apply px-4 py-2.5 border-b border-race-border/40 flex items-center justify-between;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02) 0%, transparent 100%);
+    @apply px-4 py-2 border-b border-race-border/50 flex items-center justify-between;
   }
 
-  /* Panel title -- sentence case, not all-caps mono */
+  /* Panel title -- sentence case, hierarchy from size and color */
   .panel-title {
-    @apply text-[0.7rem] font-sans font-semibold tracking-wide text-race-muted uppercase;
-    letter-spacing: 0.08em;
+    @apply text-data-sm font-sans font-medium text-race-text;
   }
 
   /* Data display values */
@@ -123,14 +112,13 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* Data labels -- refined, not screaming */
+  /* Data labels -- small, quiet, sentence case */
   .data-label {
-    @apply text-data-xs font-sans font-medium uppercase tracking-wider text-race-muted/70;
+    @apply text-data-xs font-sans font-medium text-race-muted;
   }
 
   .accent-dot {
     @apply w-2 h-2 rounded-full inline-block mr-2;
-    box-shadow: 0 0 6px currentColor;
   }
 
   .gauge-ring {
@@ -139,9 +127,9 @@
 
   /* Button base */
   .btn-ghost {
-    @apply px-2.5 py-1 rounded-md text-data-xs font-mono transition-all duration-200;
+    @apply px-2 py-1 rounded-md text-data-xs font-sans transition-colors duration-200;
     @apply text-race-muted hover:text-race-text hover:bg-race-border/40;
-    @apply active:scale-[0.97] active:translate-y-px;
+    @apply active:scale-[0.98];
   }
 
   .btn-ghost.active {
@@ -150,31 +138,31 @@
 
   /* Interactive chip buttons (channel selectors, compound pickers) */
   .chip-btn {
-    @apply px-2.5 py-1 rounded-md text-data-xs font-mono uppercase transition-all duration-200;
+    @apply px-2 py-1 rounded-md text-data-xs font-sans transition-colors duration-200;
     @apply text-race-muted hover:text-race-text hover:bg-race-border/30;
-    @apply active:scale-[0.97] active:translate-y-px;
+    @apply active:scale-[0.98];
     @apply focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-primary/50;
   }
 
   .chip-btn.active {
-    @apply bg-race-border/60 text-race-text shadow-sm;
+    @apply bg-race-border/60 text-race-text;
   }
 
   /* Input fields */
   .input-field {
-    @apply w-full bg-race-surface/80 border border-race-border/60 rounded-lg px-3 py-2;
-    @apply text-data-sm font-sans text-race-text placeholder:text-race-muted/50;
+    @apply w-full bg-race-surface border border-race-border/70 rounded-lg px-3 py-2;
+    @apply text-data-sm font-sans text-race-text placeholder:text-race-muted;
     @apply focus:outline-none focus:border-accent-primary/40 focus:ring-1 focus:ring-accent-primary/20;
     @apply disabled:opacity-40 disabled:cursor-not-allowed;
-    transition: border-color 0.2s var(--ease-out-expo), box-shadow 0.2s var(--ease-out-expo);
+    transition: border-color 0.2s var(--ease-out-expo);
   }
 
   /* Submit / action buttons */
   .btn-primary {
-    @apply px-4 py-2 rounded-lg font-mono text-data-sm transition-all duration-200;
+    @apply px-4 py-2 rounded-lg font-sans text-data-sm font-medium transition-colors duration-200;
     @apply bg-accent-primary/15 text-accent-primary border border-accent-primary/25;
     @apply hover:bg-accent-primary/25 hover:border-accent-primary/40;
-    @apply active:scale-[0.97] active:translate-y-px;
+    @apply active:scale-[0.98];
     @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary/30;
     @apply disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-accent-primary/15;
   }
@@ -189,10 +177,10 @@
 
   /* Quick-ask / suggestion pill buttons */
   .pill-btn {
-    @apply px-2.5 py-1.5 rounded-lg border border-race-border/50 text-data-xs font-mono;
-    @apply text-race-muted whitespace-nowrap transition-all duration-200;
+    @apply px-3 py-1 rounded-lg border border-race-border/60 text-data-xs font-sans font-medium;
+    @apply text-race-muted whitespace-nowrap transition-colors duration-200;
     @apply hover:border-accent-primary/30 hover:text-accent-primary hover:bg-accent-primary/5;
-    @apply active:scale-[0.97] active:translate-y-px;
+    @apply active:scale-[0.98];
     @apply focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-primary/40;
     @apply disabled:opacity-30 disabled:cursor-not-allowed;
   }

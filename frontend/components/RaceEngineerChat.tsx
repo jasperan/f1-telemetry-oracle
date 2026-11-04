@@ -14,11 +14,11 @@ import { useStore, ChatMessage, RetrievalTrace } from "@/lib/store";
 
 /** Quick-ask buttons for common race engineer questions. */
 const QUICK_ASKS = [
-  { label: "Tire Life", question: "How much tire life do I have left?" },
-  { label: "Pit Window", question: "When should I pit?" },
-  { label: "Sector Analysis", question: "Where am I losing time?" },
-  { label: "Sim vs Real", question: "How does my sim pace compare to real?" },
-  { label: "Setup Tips", question: "What setup changes for more rear grip?" },
+  { label: "Tire life", question: "How much tire life do I have left?" },
+  { label: "Pit window", question: "When should I pit?" },
+  { label: "Sector analysis", question: "Where am I losing time?" },
+  { label: "Sim vs real", question: "How does my sim pace compare to real?" },
+  { label: "Setup tips", question: "What setup changes for more rear grip?" },
 ];
 
 /** Single chat message bubble. */
@@ -29,7 +29,7 @@ function MessageBubble({ message }: { message: ChatMessage }) {
   return (
     <div
       className={clsx(
-        "flex gap-2.5 animate-fade-in-up",
+        "flex gap-3 animate-fade-in-up",
         isUser ? "flex-row-reverse" : "flex-row"
       )}
     >
@@ -50,7 +50,7 @@ function MessageBubble({ message }: { message: ChatMessage }) {
       {/* Message content */}
       <div
         className={clsx(
-          "max-w-[85%] rounded-xl px-3.5 py-2.5",
+          "max-w-[85%] rounded-xl px-4 py-2",
           isUser
             ? "bg-accent-primary/8 border border-accent-primary/15"
             : isSystem
@@ -94,11 +94,11 @@ function MessageBubble({ message }: { message: ChatMessage }) {
         {/* Metadata footer */}
         {message.intent && !isUser && (
           <div className="flex items-center gap-2 mt-2 pt-1.5 border-t border-race-border/30">
-            <span className="text-data-xs font-mono text-race-muted/60">
+            <span className="text-data-xs font-mono text-race-muted">
               {message.intent}
             </span>
             {message.sources && (
-              <span className="text-data-xs font-mono text-race-muted/40">
+              <span className="text-data-xs font-mono text-race-muted">
                 {Object.entries(message.sources)
                   .filter(([, v]) => v > 0)
                   .map(([k, v]) => `${k}:${v}`)
@@ -106,7 +106,7 @@ function MessageBubble({ message }: { message: ChatMessage }) {
               </span>
             )}
             {message.elapsed_ms !== undefined && (
-              <span className="text-data-xs font-mono text-race-muted/50 ml-auto">
+              <span className="text-data-xs font-mono text-race-muted ml-auto">
                 {message.elapsed_ms}ms
               </span>
             )}
@@ -119,13 +119,13 @@ function MessageBubble({ message }: { message: ChatMessage }) {
             <div className="flex flex-wrap items-center gap-1.5">
               <span
                 className={clsx(
-                  "text-[0.55rem] font-mono px-1.5 py-0.5 rounded tracking-wider font-semibold",
+                  "text-data-xs font-sans px-2 py-1 rounded-md font-medium",
                   message.trace.path === "agent"
                     ? "bg-accent-purple/12 text-accent-purple border border-accent-purple/20"
                     : "bg-accent-primary/12 text-accent-primary border border-accent-primary/20"
                 )}
               >
-                {message.trace.path === "agent" ? "AGENT" : "RAG"}
+                {message.trace.path === "agent" ? "Agent" : "RAG"}
               </span>
               {message.trace.tool_calls && message.trace.tool_calls.length > 0 && (
                 <span className="text-data-xs font-mono text-accent-purple/80">
@@ -134,13 +134,13 @@ function MessageBubble({ message }: { message: ChatMessage }) {
               )}
               {message.trace.iterations !== undefined &&
                 message.trace.iterations > 0 && (
-                  <span className="text-data-xs font-mono text-race-muted/50">
+                  <span className="text-data-xs font-mono text-race-muted">
                     {message.trace.iterations} iter
                   </span>
                 )}
               {message.trace.stages_ms &&
                 Object.keys(message.trace.stages_ms).length > 0 && (
-                  <span className="text-data-xs font-mono text-race-muted/40 ml-auto">
+                  <span className="text-data-xs font-mono text-race-muted ml-auto">
                     {Object.entries(message.trace.stages_ms)
                       .map(([k, v]) => `${k.replace("_ms", "")}:${v}ms`)
                       .join(" ")}
@@ -157,13 +157,13 @@ function MessageBubble({ message }: { message: ChatMessage }) {
 /** Streaming indicator dots. */
 function StreamingIndicator() {
   return (
-    <div className="flex gap-2.5 items-start animate-fade-in">
+    <div className="flex gap-3 items-start animate-fade-in">
       <div className="w-7 h-7 rounded-lg bg-accent-positive/12 flex items-center justify-center flex-shrink-0 border border-accent-positive/15">
         <span className="text-data-xs font-mono font-semibold text-accent-positive">
           ENG
         </span>
       </div>
-      <div className="bg-race-card/80 border border-race-border/40 rounded-xl px-3.5 py-3">
+      <div className="bg-race-card/80 border border-race-border/40 rounded-xl px-4 py-3">
         <div className="flex gap-1.5">
           <div className="w-1.5 h-1.5 rounded-full bg-accent-positive/60 animate-bounce [animation-delay:0ms]" />
           <div className="w-1.5 h-1.5 rounded-full bg-accent-positive/60 animate-bounce [animation-delay:150ms]" />
@@ -281,23 +281,23 @@ export default function RaceEngineerChat() {
   return (
     <article className="panel h-full flex flex-col">
       <div className="panel-header">
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-3">
           <span className="panel-title">Race engineer</span>
           <span
             className={clsx(
-              "text-[0.6rem] font-mono px-2 py-0.5 rounded-md tracking-wider font-medium transition-colors duration-300",
+              "status-pill text-data-xs font-sans font-medium transition-colors duration-200",
               wsState === "connected"
-                ? "bg-accent-positive/10 text-accent-positive border border-accent-positive/15"
-                : "bg-accent-negative/10 text-accent-negative border border-accent-negative/15"
+                ? "text-accent-positive border-accent-positive/25"
+                : "text-race-muted"
             )}
           >
-            {wsState === "connected" ? "LIVE" : "OFFLINE"}
+            {wsState === "connected" ? "Live" : "Offline"}
           </span>
         </div>
       </div>
 
       {/* Messages area */}
-      <div className="flex-1 overflow-y-auto p-3.5 flex flex-col gap-3 min-h-0">
+      <div className="flex-1 overflow-y-auto p-4 flex flex-col gap-4 min-h-0">
         {chatMessages.length === 0 && (
           <div className="flex-1 flex items-center justify-center text-center animate-fade-in">
             <div>
@@ -309,7 +309,7 @@ export default function RaceEngineerChat() {
               <p className="text-data-sm text-race-text-secondary font-medium">
                 Ask your race engineer anything
               </p>
-              <p className="text-data-xs text-race-muted/50 mt-1.5">
+              <p className="text-data-xs text-race-muted mt-1.5">
                 Telemetry, strategy, lap analysis, historical data
               </p>
             </div>
@@ -326,7 +326,7 @@ export default function RaceEngineerChat() {
       </div>
 
       {/* Quick-ask buttons */}
-      <div className="px-3.5 py-2 border-t border-race-border/30 flex gap-1.5 overflow-x-auto">
+      <div className="px-4 py-2 border-t border-race-border/40 flex gap-2 overflow-x-auto">
         {QUICK_ASKS.map((qa) => (
           <button
             key={qa.label}
@@ -342,7 +342,7 @@ export default function RaceEngineerChat() {
       {/* Input area */}
       <form
         onSubmit={onFormSubmit}
-        className="px-3.5 py-2.5 border-t border-race-border/30 flex gap-2"
+        className="px-4 py-2 border-t border-race-border/30 flex gap-2"
       >
         <input
           ref={inputRef}

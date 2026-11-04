@@ -50,7 +50,7 @@ function PanelSkeleton({ label, index = 0 }: { label: string; index?: number }) 
 
 export default function Dashboard() {
   return (
-    <div className="h-full grid grid-cols-1 md:grid-cols-3 grid-rows-6 md:grid-rows-2 gap-1.5 p-1.5 bg-race-bg">
+    <div className="h-full overflow-y-auto lg:overflow-hidden grid grid-cols-1 auto-rows-[minmax(320px,1fr)] lg:grid-cols-3 lg:auto-rows-auto lg:grid-rows-2 gap-2 p-2 bg-race-bg">
       {/* Row 1: Live Telemetry | 3D Track Map | AI Race Engineer Chat */}
       <section className="min-h-0 animate-fade-in-up stagger-1" style={{ animationFillMode: "backwards" }}>
         <LiveTelemetry />

@@ -248,7 +248,7 @@ export default function TrackMap3D() {
                 heatmapOverlay === mode && "active"
               )}
             >
-              {mode ?? "off"}
+              {mode ? mode.charAt(0).toUpperCase() + mode.slice(1) : "Off"}
             </button>
           ))}
         </div>

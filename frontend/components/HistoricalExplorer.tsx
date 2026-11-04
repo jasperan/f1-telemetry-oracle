@@ -71,7 +71,7 @@ function ResultCard({ result }: { result: HistoricalResult }) {
       {/* Header */}
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-2">
-          <span className="text-[0.6rem] font-mono text-race-muted/60 uppercase tracking-wider">
+          <span className="text-data-xs font-sans text-race-muted">
             {typeLabels[result.type] ?? result.type}
           </span>
           <span className="font-mono text-data-sm text-race-text font-medium">
@@ -81,7 +81,7 @@ function ResultCard({ result }: { result: HistoricalResult }) {
       </div>
 
       {result.subtitle && (
-        <p className="text-data-xs text-race-muted/60 mb-2 leading-relaxed">{result.subtitle}</p>
+        <p className="text-data-xs text-race-muted mb-2 leading-relaxed">{result.subtitle}</p>
       )}
 
       {/* Data rows */}
@@ -161,7 +161,7 @@ export default function HistoricalExplorer() {
       <div className="panel-header">
         <span className="panel-title">Historical explorer</span>
         {response && (
-          <span className="text-data-xs font-mono text-race-muted/50">
+          <span className="text-data-xs font-mono text-race-muted">
             {response.elapsed_ms}ms
           </span>
         )}
@@ -171,7 +171,7 @@ export default function HistoricalExplorer() {
         {/* Search bar */}
         <form
           onSubmit={onFormSubmit}
-          className="px-3.5 pt-3 pb-2 flex gap-2"
+          className="px-4 pt-4 pb-2 flex gap-2"
         >
           <div className="flex-1 relative">
             <input
@@ -189,7 +189,7 @@ export default function HistoricalExplorer() {
                   setQuery("");
                   setResponse(null);
                 }}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-race-muted/50 hover:text-race-text transition-colors duration-200"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-race-muted hover:text-race-text transition-colors duration-200"
                 aria-label="Clear search"
               >
                 <svg
@@ -222,7 +222,7 @@ export default function HistoricalExplorer() {
         </form>
 
         {/* Results area */}
-        <div className="flex-1 overflow-y-auto px-3.5 pb-3">
+        <div className="flex-1 overflow-y-auto px-4 pb-4">
           {/* Error state */}
           {error && (
             <div className="text-center py-4 animate-fade-in">
@@ -258,9 +258,9 @@ export default function HistoricalExplorer() {
           {/* Loading state */}
           {loading && (
             <div className="flex items-center justify-center py-8 animate-fade-in">
-              <div className="flex flex-col items-center gap-2.5">
+              <div className="flex flex-col items-center gap-3">
                 <div className="w-5 h-5 spinner" />
-                <span className="text-data-xs text-race-muted/50 font-mono">
+                <span className="text-data-xs text-race-muted font-mono">
                   Searching historical data...
                 </span>
               </div>
@@ -271,14 +271,14 @@ export default function HistoricalExplorer() {
           {response && !loading && (
             <div className="flex flex-col gap-3 animate-fade-in-up">
               {/* AI answer */}
-              <div className="bg-race-card/70 border border-race-border/40 rounded-xl p-3.5">
+              <div className="bg-race-card/70 border border-race-border/40 rounded-xl p-4">
                 <div className="flex items-center gap-2 mb-2">
                   <div className="w-5 h-5 rounded-md bg-accent-positive/12 flex items-center justify-center border border-accent-positive/15">
-                    <span className="text-[0.55rem] font-mono text-accent-positive font-bold">
+                    <span className="text-data-xs font-sans font-medium text-accent-positive">
                       AI
                     </span>
                   </div>
-                  <span className="text-data-xs text-race-muted/50 font-mono uppercase tracking-wider">
+                  <span className="text-data-xs text-race-muted font-sans">
                     {response.intent}
                   </span>
                 </div>
