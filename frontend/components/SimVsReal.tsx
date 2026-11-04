@@ -86,7 +86,7 @@ function SectorDelta({
       <span className="data-label">S{sector}</span>
       <div
         className={clsx(
-          "w-full py-1.5 rounded-lg text-center font-mono text-data-sm transition-colors duration-300",
+          "w-full py-2 rounded-lg text-center font-mono text-data-sm transition-colors duration-300",
           faster
             ? "bg-accent-positive/10 text-accent-positive border border-accent-positive/15"
             : delta_ms === 0
@@ -97,11 +97,11 @@ function SectorDelta({
         {faster ? "" : "+"}
         {(delta_ms / 1000).toFixed(3)}
       </div>
-      <div className="flex gap-2 text-data-xs text-race-muted/60 font-mono">
+      <div className="flex gap-2 text-data-xs text-race-muted font-mono">
         <span className="text-accent-primary">
           {(sim_ms / 1000).toFixed(3)}
         </span>
-        <span className="text-race-muted/30">/</span>
+        <span className="text-race-muted">/</span>
         <span className="text-accent-warning">
           {(real_ms / 1000).toFixed(3)}
         </span>
@@ -119,7 +119,7 @@ function ComparisonTooltip({ active, payload, label }: {
   if (!active || !payload?.length) return null;
   return (
     <div className="bg-race-card/95 border border-race-border/50 rounded-lg px-3 py-2 shadow-panel backdrop-blur-sm">
-      <div className="text-data-xs text-race-muted/60 font-mono mb-1.5">
+      <div className="text-data-xs text-race-muted font-mono mb-1.5">
         {Math.round(label ?? 0)}m
       </div>
       {payload.map((p) => (
@@ -205,13 +205,13 @@ export default function SimVsReal() {
                 activeChannel === ch && "active"
               )}
             >
-              {ch}
+              {CHANNEL_CONFIG[ch].label}
             </button>
           ))}
         </div>
       </div>
 
-      <div className="flex-1 p-3 flex flex-col gap-3 overflow-hidden">
+      <div className="flex-1 p-4 flex flex-col gap-4 overflow-hidden">
         {loading && (
           <div className="flex-1 flex items-center justify-center">
             <div className="w-5 h-5 spinner" />
@@ -232,7 +232,7 @@ export default function SimVsReal() {
               <span className="text-data-sm text-race-muted">
                 Select a sim lap to compare
               </span>
-              <p className="text-data-xs text-race-muted/50 mt-1.5">
+              <p className="text-data-xs text-race-muted mt-1.5">
                 Auto-matches against fastest real lap at same circuit
               </p>
             </div>
@@ -343,7 +343,7 @@ export default function SimVsReal() {
               </div>
 
               {twin && twin.error && !twin.overall_twin && (
-                <p className="text-data-xs text-race-muted/50">{twin.error}</p>
+                <p className="text-data-xs text-race-muted">{twin.error}</p>
               )}
 
               {twin && twin.overall_twin && (
@@ -352,7 +352,7 @@ export default function SimVsReal() {
                     <span className="text-data-md font-mono text-accent-purple font-semibold">
                       {twin.overall_twin.driver_code}
                     </span>
-                    <span className="text-data-xs text-race-muted/60">
+                    <span className="text-data-xs text-race-muted">
                       style match
                     </span>
                   </div>
@@ -360,7 +360,7 @@ export default function SimVsReal() {
                     {(twin.sectors ?? []).map((s) => (
                       <div
                         key={s.sector}
-                        className="flex-1 rounded-lg bg-race-card/60 border border-race-border/30 px-2 py-1.5 text-center"
+                        className="flex-1 rounded-lg bg-race-card/60 border border-race-border/30 px-2 py-2 text-center"
                       >
                         <span className="data-label block mb-0.5">
                           S{s.sector}
@@ -369,7 +369,7 @@ export default function SimVsReal() {
                           {s.matches[0]?.code ?? "—"}
                         </span>
                         {s.matches[0] && (
-                          <span className="block text-data-xs text-race-muted/50 font-mono">
+                          <span className="block text-data-xs text-race-muted font-mono">
                             {s.matches[0].similarity.toFixed(3)}
                           </span>
                         )}
@@ -380,7 +380,7 @@ export default function SimVsReal() {
               )}
 
               {!twin && !twinLoading && (
-                <p className="text-data-xs text-race-muted/40">
+                <p className="text-data-xs text-race-muted">
                   Match this lap against real drivers by telemetry signature.
                 </p>
               )}

@@ -51,28 +51,31 @@ function PanelSkeleton({ label, index = 0 }: { label: string; index?: number }) 
 
 export default function Dashboard() {
   return (
-    <><RaceOverview /><div className="race-grid">
-      {/* Row 1: Live Telemetry | 3D Track Map | AI Race Engineer Chat */}
-      <section className="min-h-0 animate-fade-in-up stagger-1" style={{ animationFillMode: "backwards" }}>
-        <LiveTelemetry />
-      </section>
-      <section className="min-h-0 animate-fade-in-up stagger-2" style={{ animationFillMode: "backwards" }}>
-        <TrackMap3D />
-      </section>
-      <section className="min-h-0 animate-fade-in-up stagger-3" style={{ animationFillMode: "backwards" }}>
-        <RaceEngineerChat />
-      </section>
+    <>
+      <RaceOverview />
+      <div className="grid min-h-0 auto-rows-[320px] grid-cols-1 gap-2 lg:flex-1 lg:grid-cols-3 lg:auto-rows-[minmax(0,1fr)] lg:grid-rows-2">
+        {/* Row 1: Live Telemetry | 3D Track Map | AI Race Engineer Chat */}
+        <section className="min-h-0 animate-fade-in-up stagger-1" style={{ animationFillMode: "backwards" }}>
+          <LiveTelemetry />
+        </section>
+        <section className="min-h-0 animate-fade-in-up stagger-2" style={{ animationFillMode: "backwards" }}>
+          <TrackMap3D />
+        </section>
+        <section className="min-h-0 animate-fade-in-up stagger-3" style={{ animationFillMode: "backwards" }}>
+          <RaceEngineerChat />
+        </section>
 
-      {/* Row 2: Sim vs Real | Strategy Advisor | Historical Explorer */}
-      <section className="min-h-0 animate-fade-in-up stagger-4" style={{ animationFillMode: "backwards" }}>
-        <SimVsReal />
-      </section>
-      <section className="min-h-0 animate-fade-in-up stagger-5" style={{ animationFillMode: "backwards" }}>
-        <StrategyAdvisor />
-      </section>
-      <section className="min-h-0 animate-fade-in-up stagger-6" style={{ animationFillMode: "backwards" }}>
-        <HistoricalExplorer />
-      </section>
-    </div></>
+        {/* Row 2: Sim vs Real | Strategy Advisor | Historical Explorer */}
+        <section className="min-h-0 animate-fade-in-up stagger-4" style={{ animationFillMode: "backwards" }}>
+          <SimVsReal />
+        </section>
+        <section className="min-h-0 animate-fade-in-up stagger-5" style={{ animationFillMode: "backwards" }}>
+          <StrategyAdvisor />
+        </section>
+        <section className="min-h-0 animate-fade-in-up stagger-6" style={{ animationFillMode: "backwards" }}>
+          <HistoricalExplorer />
+        </section>
+      </div>
+    </>
   );
 }

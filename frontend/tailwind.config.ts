@@ -12,13 +12,13 @@ const config: Config = {
       colors: {
         // Core dark racing palette (warm-tinted charcoals)
         race: {
-          bg: "#121516",
-          surface: "#191e20",
-          card: "#1b2123",
-          border: "#354044",
-          muted: "#a1ada7",
-          text: "#eee9dc",
-          "text-secondary": "#bbc4bb",
+          bg: "#0c0c0e",
+          surface: "#131316",
+          card: "#1a1a1f",
+          border: "#26262e",
+          muted: "#6b6b78",
+          text: "#e8e8ed",
+          "text-secondary": "#a0a0ae",
         },
         // Unified accent system (desaturated for premium feel)
         accent: {
@@ -48,7 +48,7 @@ const config: Config = {
           throttle: "#45d48a",
           brake: "#e05555",
           steering: "#d4a845",
-          gear: "#d3aa75",
+          gear: "#9b7ee8",
           drs: "#d47a3c",
           delta: {
             positive: "#e05555",
@@ -69,8 +69,8 @@ const config: Config = {
         sans: ["Outfit", "system-ui", "sans-serif"],
       },
       fontSize: {
-        "data-xs": ["0.65rem", { lineHeight: "1.1", letterSpacing: "0.06em" }],
-        "data-sm": ["0.75rem", { lineHeight: "1.3", letterSpacing: "0.015em" }],
+        "data-xs": ["0.7rem", { lineHeight: "1.2", letterSpacing: "0.01em" }],
+        "data-sm": ["0.75rem", { lineHeight: "1.3", letterSpacing: "0.01em" }],
         "data-md": ["0.875rem", { lineHeight: "1.3", letterSpacing: "0" }],
         "data-lg": ["1.125rem", { lineHeight: "1.2", letterSpacing: "-0.01em" }],
         "data-xl": ["1.5rem", { lineHeight: "1", letterSpacing: "-0.02em" }],
@@ -78,7 +78,6 @@ const config: Config = {
         "data-3xl": ["2.5rem", { lineHeight: "0.9", letterSpacing: "-0.04em" }],
       },
       animation: {
-        "pulse-fast": "pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite",
         "fade-in": "fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1)",
         "fade-in-up": "fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1)",
         "slide-in": "slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
@@ -103,12 +102,8 @@ const config: Config = {
         },
       },
       boxShadow: {
-        glow: "0 0 24px rgba(76, 184, 212, 0.12), 0 0 8px rgba(76, 184, 212, 0.06)",
-        "glow-red": "0 0 24px rgba(224, 85, 85, 0.12), 0 0 8px rgba(224, 85, 85, 0.06)",
-        "glow-green": "0 0 24px rgba(69, 212, 138, 0.12), 0 0 8px rgba(69, 212, 138, 0.06)",
         "panel": "0 1px 3px rgba(0, 0, 0, 0.3), 0 4px 12px rgba(0, 0, 0, 0.15)",
         "panel-hover": "0 2px 8px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.2)",
-        "inner-highlight": "inset 0 1px 0 0 rgba(255, 255, 255, 0.04)",
       },
       borderRadius: {
         panel: "0.75rem",

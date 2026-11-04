@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import "./race-control.css";
 import ConnectionStatus from "@/components/ConnectionStatus";
 
 export const metadata: Metadata = {
@@ -8,7 +7,7 @@ export const metadata: Metadata = {
   description:
     "AI-powered F1 race engineer dashboard with live telemetry, sim vs real comparison, and strategy advice. Backed by Oracle 23ai.",
   icons: {
-    icon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏎</text></svg>",
+    icon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23131316'/><path d='M6.5 22a9.5 9.5 0 0 1 19 0' fill='none' stroke='%234cb8d4' stroke-width='3' stroke-linecap='round'/><path d='M16 20.5V13' stroke='%23e8e8ed' stroke-width='2.5' stroke-linecap='round'/></svg>",
   },
 };
 
@@ -35,21 +34,18 @@ export default function RootLayout({
           Skip to content
         </a>
 
-        <header className="header-bar h-14 border-b border-race-border/50 flex items-center px-5 bg-race-surface/80 backdrop-blur-xl sticky top-0 z-50">
+        <header className="header-bar h-14 flex items-center px-5 sticky top-0 z-50">
           <nav className="flex items-center gap-4 w-full" aria-label="Primary">
             <div className="flex items-center gap-3">
-              <div className="relative">
-                <div className="w-2.5 h-2.5 rounded-full bg-accent-primary animate-pulse-fast" />
-                <div className="absolute inset-0 w-2.5 h-2.5 rounded-full bg-accent-primary/40 animate-ping" />
-              </div>
-              <h1 className="font-sans text-[0.9rem] font-semibold tracking-tight text-race-text">
+              <span className="w-2 h-2 rounded-full bg-accent-primary" aria-hidden="true" />
+              <h1 className="font-sans text-data-md font-medium text-race-text">
                 F1 Telemetry Oracle
               </h1>
-              <span className="hidden sm:inline text-data-xs text-race-muted/60 font-mono font-medium tracking-wide">
-                Race Engineer AI
+              <span className="hidden sm:inline text-data-xs text-race-muted">
+                Race engineer
               </span>
             </div>
-            <div className="ml-auto flex items-center gap-5">
+            <div className="ml-auto flex items-center gap-4">
               <div id="session-selector" />
               <ConnectionStatus />
             </div>

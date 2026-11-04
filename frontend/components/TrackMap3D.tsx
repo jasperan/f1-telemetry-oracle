@@ -51,7 +51,7 @@ function TrackLine({
     return (
       <Line
         points={points}
-        color="#92a79e"
+        color="#4a4a55"
         lineWidth={3}
         dashed={false}
       />
@@ -130,7 +130,7 @@ function SectorMarkers({ points }: { points: THREE.Vector3[] }) {
             <meshBasicMaterial color="#d4a845" transparent opacity={0.6} />
           </mesh>
           <Html position={[0, 0.5, 0]} center style={{ pointerEvents: "none" }}>
-            <span className="track-sector-label">{`S${i + 1} ≈`}</span>
+            <span className="track-sector-label">{`S${i + 1}`}</span>
           </Html>
         </group>
       ))}
@@ -245,7 +245,7 @@ export default function TrackMap3D() {
                 heatmapOverlay === mode && "active"
               )}
             >
-              {mode ?? "off"}
+              {mode ? mode.charAt(0).toUpperCase() + mode.slice(1) : "Off"}
             </button>
           ))}
         </div>

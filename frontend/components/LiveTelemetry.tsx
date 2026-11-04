@@ -66,15 +66,14 @@ function Gauge({
             strokeLinecap="round"
             strokeDasharray={circumference}
             strokeDashoffset={dashOffset}
-            className="transition-all duration-100"
-            style={{ filter: `drop-shadow(0 0 4px ${color}40)` }}
+            className="transition-[stroke-dashoffset] duration-200 ease-out-expo"
           />
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
           <span className={clsx("font-mono font-semibold text-race-text", fontClasses[size])}>
             {Math.round(value)}
           </span>
-          <span className="text-data-xs text-race-muted/60 font-mono">{unit}</span>
+          <span className="text-data-xs text-race-muted">{unit}</span>
         </div>
       </div>
       <span className="data-label">{label}</span>
@@ -94,15 +93,14 @@ function PedalBar({
 }) {
   const pct = Math.min(100, Math.max(0, value * 100));
   return (
-    <div className="flex items-center gap-2.5 w-full group">
+    <div className="flex items-center gap-3 w-full">
       <span className="data-label w-14 text-right">{label}</span>
       <div className="flex-1 h-2.5 bg-race-border/40 rounded-full overflow-hidden">
         <div
-          className="h-full rounded-full transition-all duration-75"
+          className="h-full rounded-full transition-[width] duration-200 ease-out-expo"
           style={{
             width: `${pct}%`,
             backgroundColor: color,
-            boxShadow: pct > 50 ? `0 0 8px ${color}30` : "none",
           }}
         />
       </div>
@@ -136,14 +134,14 @@ function DrsIndicator({ active }: { active: boolean }) {
         className={clsx(
           "w-14 h-14 rounded-xl border flex items-center justify-center transition-all duration-300",
           active
-            ? "border-telemetry-drs/60 bg-telemetry-drs/15 shadow-glow"
-            : "border-race-border/60 bg-race-surface/80"
+            ? "border-telemetry-drs/60 bg-telemetry-drs/15"
+            : "border-race-border/60 bg-race-surface"
         )}
       >
         <span
           className={clsx(
             "font-mono font-bold text-data-md transition-colors duration-300",
-            active ? "text-telemetry-drs" : "text-race-muted/50"
+            active ? "text-telemetry-drs" : "text-race-muted"
           )}
         >
           DRS
@@ -244,8 +242,12 @@ export default function LiveTelemetry() {
                   : "bg-accent-negative"
             )}
           />
-          <span className="text-data-xs font-mono text-race-muted/60 uppercase tracking-wider">
-            {wsState}
+          <span className="text-data-xs text-race-muted">
+            {wsState === "connected"
+              ? "Live"
+              : wsState === "connecting"
+                ? "Connecting"
+                : "Offline"}
           </span>
         </div>
       </div>
@@ -268,13 +270,13 @@ export default function LiveTelemetry() {
             max={15000}
             label="RPM"
             unit="RPM"
-            color="#d3aa75"
+            color="#9b7ee8"
             size="md"
           />
         </div>
 
         {/* Pedal bars */}
-        <div className="flex flex-col gap-2.5">
+        <div className="flex flex-col gap-3">
           <PedalBar
             value={frame?.throttle ?? 0}
             label="Throttle"
@@ -288,21 +290,20 @@ export default function LiveTelemetry() {
         </div>
 
         {/* Steering */}
-        <div className="flex items-center gap-2.5">
-          <span className="data-label w-14 text-right">Steer</span>
+        <div className="flex items-center gap-3">
+          <span className="data-label w-14 text-right">Steering</span>
           <div className="flex-1 h-2.5 bg-race-border/40 rounded-full relative overflow-hidden">
             <div
-              className="absolute h-full w-2 bg-telemetry-steering rounded-full transition-all duration-75"
+              className="absolute h-full w-2 bg-telemetry-steering rounded-full transition-[left] duration-200 ease-out-expo"
               style={{
                 left: `${50 + (frame?.steering ?? 0) * 50}%`,
                 transform: "translateX(-50%)",
-                boxShadow: "0 0 6px #d4a84540",
               }}
             />
             <div className="absolute h-full w-px bg-race-muted/20 left-1/2" />
           </div>
           <span className="font-mono text-data-sm text-race-text w-14 text-right">
-            {(frame?.steering ?? 0).toFixed(2)}
+            {Math.round((frame?.steering ?? 0) * 100)}%
           </span>
         </div>
 

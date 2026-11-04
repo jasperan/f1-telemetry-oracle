@@ -29,7 +29,7 @@ function TireLifeGauge({
   const cliffPct = prediction.cliff_risk * 100;
 
   return (
-    <div className="flex flex-col items-center gap-2.5 animate-fade-in">
+    <div className="flex flex-col items-center gap-3 animate-fade-in">
       <div className="relative w-32 h-32">
         <svg viewBox="0 0 100 100" className="w-full h-full -rotate-90">
           {/* Background ring */}
@@ -53,8 +53,7 @@ function TireLifeGauge({
             strokeLinecap="round"
             strokeDasharray={circumference}
             strokeDashoffset={gripOffset}
-            className="transition-all duration-500"
-            style={{ filter: `drop-shadow(0 0 4px ${gripPct > 30 ? compoundColor : '#e05555'}40)` }}
+            className="transition-[stroke-dashoffset] duration-500 ease-out-expo"
           />
           {/* Cliff risk indicator (inner ring) */}
           {cliffPct > 0 && (
@@ -76,7 +75,7 @@ function TireLifeGauge({
           <span className="font-mono font-semibold text-data-2xl text-race-text">
             {Math.round(gripPct)}
           </span>
-          <span className="text-data-xs text-race-muted/60 font-mono">Grip %</span>
+          <span className="text-data-xs text-race-muted">Grip %</span>
         </div>
       </div>
 
@@ -84,9 +83,9 @@ function TireLifeGauge({
       <div className="flex items-center gap-2">
         <div
           className="w-3 h-3 rounded-full"
-          style={{ backgroundColor: compoundColor, boxShadow: `0 0 6px ${compoundColor}40` }}
+          style={{ backgroundColor: compoundColor }}
         />
-        <span className="font-mono text-data-sm text-race-text uppercase font-medium">
+        <span className="text-data-sm text-race-text uppercase font-medium">
           {compound}
         </span>
       </div>
@@ -96,7 +95,7 @@ function TireLifeGauge({
         <span className="font-mono text-data-xl text-race-text font-semibold">
           {prediction.laps_remaining}
         </span>
-        <span className="text-data-xs text-race-muted/60 ml-1.5">laps left</span>
+        <span className="text-data-xs text-race-muted ml-1.5">laps left</span>
       </div>
 
       {/* Cliff risk bar */}
@@ -111,7 +110,7 @@ function TireLifeGauge({
                   ? "text-accent-negative"
                   : cliffPct > 40
                     ? "text-accent-warning"
-                    : "text-race-muted/60"
+                    : "text-race-muted"
               )}
             >
               {Math.round(cliffPct)}%
@@ -148,7 +147,7 @@ function PitWindowBanner({
 }) {
   const compoundColor = COMPOUND_COLORS[compound.toUpperCase()] ?? "#666";
   return (
-    <div className="bg-accent-primary/8 border border-accent-primary/20 rounded-xl px-3.5 py-2.5 flex items-center gap-3 animate-fade-in">
+    <div className="bg-accent-primary/8 border border-accent-primary/20 rounded-xl px-4 py-2 flex items-center gap-3 animate-fade-in">
       <div className="w-8 h-8 rounded-lg border border-accent-primary/40 flex items-center justify-center bg-accent-primary/10">
         <span className="font-mono text-data-sm text-accent-primary font-bold">
           P
@@ -156,10 +155,10 @@ function PitWindowBanner({
       </div>
       <div className="flex-1">
         <div className="flex items-center gap-2">
-          <span className="text-data-xs text-race-muted/60 font-medium">Recommended pit</span>
+          <span className="text-data-xs text-race-muted font-medium">Recommended pit</span>
           {modelUsed && (
-            <span className="text-[0.55rem] font-mono px-1 py-0.5 rounded bg-accent-primary/10 text-accent-primary border border-accent-primary/15 uppercase tracking-wider">
-              {modelUsed === "onnx" ? "in-DB ONNX" : "heuristic"}
+            <span className="status-pill text-data-xs font-sans text-accent-primary border-accent-primary/25">
+              {modelUsed === "onnx" ? "In-DB ONNX" : "Heuristic"}
             </span>
           )}
         </div>
@@ -172,7 +171,7 @@ function PitWindowBanner({
           className="w-3 h-3 rounded-full"
           style={{ backgroundColor: compoundColor }}
         />
-        <span className="font-mono text-data-sm text-race-text uppercase">
+        <span className="text-data-sm text-race-text uppercase">
           {compound}
         </span>
       </div>
@@ -195,7 +194,7 @@ function SimStrategyRow({
   return (
     <div
       className={clsx(
-        "flex items-center gap-2.5 rounded-lg px-2.5 py-2 border",
+        "flex items-center gap-3 rounded-lg px-2.5 py-2 border",
         rank === 1
           ? "border-accent-primary/30 bg-accent-primary/5"
           : "border-race-border/30 bg-race-surface/50"
@@ -215,18 +214,18 @@ function SimStrategyRow({
         <div className="flex items-center gap-1.5">
           {strategy.map((compound, i) => (
             <span key={i} className="flex items-center gap-1">
-              {i > 0 && <span className="text-race-muted/40">→</span>}
+              {i > 0 && <span className="text-race-muted">→</span>}
               <span
                 className="w-2 h-2 rounded-full"
                 style={{ backgroundColor: COMPOUND_COLORS[compound] ?? "#666" }}
               />
-              <span className="font-mono text-data-xs text-race-text uppercase">
+              <span className="text-data-xs text-race-text">
                 {compound.charAt(0)}
               </span>
             </span>
           ))}
         </div>
-        <span className="text-data-xs text-race-muted/50 font-mono">
+        <span className="text-data-xs text-race-muted font-mono">
           median {medianTime.toFixed(1)}s
         </span>
       </div>
@@ -362,7 +361,7 @@ export default function StrategyAdvisor() {
         </div>
       </div>
 
-      <div className="flex-1 p-3.5 flex flex-col gap-3 overflow-y-auto">
+      <div className="flex-1 p-4 flex flex-col gap-4 overflow-y-auto">
         {loading ? (
           <div className="flex-1 flex items-center justify-center">
             <div className="w-5 h-5 spinner" />
@@ -401,7 +400,7 @@ export default function StrategyAdvisor() {
 
               {simResult ? (
                 <div className="flex flex-col gap-1.5 animate-fade-in">
-                  <span className="text-data-xs text-race-muted/50 font-mono">
+                  <span className="text-data-xs text-race-muted font-mono">
                     Monte Carlo · {simResult.n_sims} sims per plan
                   </span>
                   {simResult.strategies.slice(0, 6).map((s) => (
@@ -415,7 +414,7 @@ export default function StrategyAdvisor() {
                   ))}
                 </div>
               ) : (
-                <p className="text-data-xs text-race-muted/40">
+                <p className="text-data-xs text-race-muted">
                   Simulate thousands of races to find the fastest pit strategy.
                 </p>
               )}
@@ -424,7 +423,7 @@ export default function StrategyAdvisor() {
             {/* Model info */}
             {tirePrediction && (
               <div className="mt-auto pt-2.5 border-t border-race-border/30 flex items-center justify-between">
-                <span className="text-data-xs text-race-muted/40 font-mono">
+                <span className="text-data-xs text-race-muted font-mono">
                   Tire model: {tirePrediction.model_name}
                 </span>
               </div>
