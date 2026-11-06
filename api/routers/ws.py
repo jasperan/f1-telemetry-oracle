@@ -10,6 +10,8 @@ from typing import Any
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 from starlette.websockets import WebSocketState
 
+from api.security import accept_if_origin_allowed
+
 logger = logging.getLogger(__name__)
 
 router = APIRouter(tags=["websocket"])
@@ -36,12 +38,17 @@ class WebSocketManager:
     def client_count(self) -> int:
         return len(self._clients)
 
-    async def connect(self, ws: WebSocket) -> None:
-        """Accept a new WebSocket connection and add to clients list."""
-        await ws.accept()
+    async def connect(self, ws: WebSocket) -> bool:
+        """Accept a new WebSocket connection and add to clients list.
+
+        Returns False (connection closed) when the browser Origin is not allowlisted.
+        """
+        if not await accept_if_origin_allowed(ws):
+            return False
         async with self._lock:
             self._clients.append(ws)
         logger.info("WebSocket client connected (%d total)", self.client_count)
+        return True
 
     async def disconnect(self, ws: WebSocket) -> None:
         """Remove a WebSocket client."""
@@ -86,7 +93,8 @@ async def websocket_live(ws: WebSocket) -> None:
     Clients can also send JSON messages to subscribe to specific
     sessions/drivers (future enhancement).
     """
-    await manager.connect(ws)
+    if not await manager.connect(ws):
+        return
     try:
         while True:
             # Keep the connection alive by waiting for client messages
