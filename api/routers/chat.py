@@ -26,6 +26,7 @@ from fastapi import APIRouter, Request, WebSocket, WebSocketDisconnect
 from pydantic import BaseModel, Field, field_validator
 
 from api.config import settings
+from api.security import accept_if_origin_allowed
 from api.services.agent import AgenticError
 
 logger = logging.getLogger(__name__)
@@ -178,7 +179,8 @@ async def websocket_chat(websocket: WebSocket):
       {"type": "response", "content": "..."}  (agentic, full response)
       {"type": "complete", "elapsed_ms": N, "sources": {...}, "trace": {...}}
     """
-    await websocket.accept()
+    if not await accept_if_origin_allowed(websocket):
+        return
     app = websocket.scope["app"]
 
     try:
@@ -226,7 +228,7 @@ async def websocket_chat(websocket: WebSocket):
                 await websocket.send_json(
                     {
                         "type": "error",
-                        "message": f"Processing error: {exc!s}",
+                        "message": "Processing error",
                     }
                 )
 
