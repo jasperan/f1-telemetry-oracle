@@ -9,6 +9,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from api.config import settings
+from api.security import ALLOWED_ORIGINS
 from api.services.agent import RaceEngineerAgent
 from api.services.ollama import OllamaClient
 from api.services.oracle import OraclePool
@@ -53,7 +54,7 @@ def create_app() -> FastAPI:
     # CORS — allow frontend dev server
     # The explicit localhost allowlist is used in every environment: a wildcard here would let
     # any website the user visits read this API, which has no authentication of its own.
-    allowed_origins = ["http://localhost:3100", "http://127.0.0.1:3100"]
+    allowed_origins = ALLOWED_ORIGINS
     app.add_middleware(
         CORSMiddleware,
         allow_origins=allowed_origins,
