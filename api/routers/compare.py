@@ -130,6 +130,9 @@ async def _fetch_lap_row(pool: Any, lap_id: str) -> tuple | None:
         return await cursor.fetchone()
 
 
+MAX_COMPARE_LAPS = 10
+
+
 @router.get("/laps", response_model=LapComparisonResponse)
 async def compare_laps(
     request: Request,
@@ -141,6 +144,8 @@ async def compare_laps(
 
     if len(lap_ids) < 2:
         raise HTTPException(status_code=400, detail="At least 2 lap IDs are required")
+    if len(lap_ids) > MAX_COMPARE_LAPS:
+        raise HTTPException(status_code=400, detail=f"At most {MAX_COMPARE_LAPS} lap IDs may be compared")
 
     # Fetch lap rows for sector deltas
     lap_rows: list[tuple] = []
