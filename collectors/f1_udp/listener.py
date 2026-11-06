@@ -46,9 +46,15 @@ class _F1Protocol(asyncio.DatagramProtocol):
         self._listener = listener
 
     _pending: ClassVar[set[asyncio.Task]] = set()
+    MAX_PENDING: ClassVar[int] = 256
 
     def datagram_received(self, data: bytes, addr: tuple[str, int]) -> None:
         """Called by asyncio when a UDP packet arrives."""
+        allowed = self._listener._allowed_sources
+        if allowed and addr[0] not in allowed:
+            return
+        if len(self._pending) >= self.MAX_PENDING:
+            return  # shed load rather than queue unbounded handler tasks
         try:
             header, decoded = decode_packet(data)
             if decoded is not None:
@@ -73,6 +79,7 @@ class F1UDPListener:
         on_packet: Called for every decoded packet (header, data)
         on_lap: Called when a complete lap can be assembled
         on_frame: Called for each telemetry frame (player car only)
+        allowed_sources: If set, datagrams from other source IPs are dropped
     """
 
     def __init__(
@@ -82,12 +89,14 @@ class F1UDPListener:
         on_packet: OnPacketCallback | None = None,
         on_lap: OnLapCallback | None = None,
         on_frame: OnFrameCallback | None = None,
+        allowed_sources: frozenset[str] | None = None,
     ) -> None:
         self._host = host
         self._port = port
         self._on_packet = on_packet
         self._on_lap = on_lap
         self._on_frame = on_frame
+        self._allowed_sources = allowed_sources or frozenset()
 
         self._transport: asyncio.DatagramTransport | None = None
 
