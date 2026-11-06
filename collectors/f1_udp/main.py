@@ -67,6 +67,7 @@ async def main(args: argparse.Namespace) -> None:
         port=args.port,
         on_lap=on_lap,
         on_frame=on_frame,
+        allowed_sources=frozenset(args.allow_source or ()),
     )
 
     _transport, port = await listener.start()
@@ -87,6 +88,12 @@ def cli():
     parser = argparse.ArgumentParser(description="F1 24 UDP telemetry collector")
     parser.add_argument("--host", default="0.0.0.0", help="UDP bind address (default: 0.0.0.0)")
     parser.add_argument("--port", type=int, default=20777, help="UDP port (default: 20777)")
+    parser.add_argument(
+        "--allow-source",
+        action="append",
+        default=None,
+        help="Accept datagrams only from this source IP (repeatable; default: any)",
+    )
     args = parser.parse_args()
     asyncio.run(main(args))
 
