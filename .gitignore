@@ -198,3 +198,6 @@ scripts/models/
 .omo/
 .ckg/
 .smart_goal_state.json
+
+# Go terminal UI build output
+gotui/f1-telemetry-tui
