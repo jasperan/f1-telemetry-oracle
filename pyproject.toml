@@ -63,12 +63,23 @@ line-length = 120
 exclude = ["telemetry_f1_2021", "articles"]
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "N", "UP", "B", "SIM", "RUF"]
+# ASYNC: the server is async end to end, so blocking calls inside `async def` are bugs.
+# TID251: oracledb is used in async thin mode only (see banned-api below).
+select = ["E", "F", "I", "N", "UP", "B", "SIM", "RUF", "ASYNC", "TID251"]
 
 [tool.ruff.lint.per-file-ignores]
 # PressKey/ReleaseKey/hexKeyCode are the names of the Windows SendInput call this helper
 # mirrors (user32.SendInput); renaming them would make the adapter harder to match against
 # its source material and is not this project's style to impose on a platform API.
 "data_generator.py" = ["N802", "N803"]
+# One-shot CLI scripts and tests may read files or spawn processes inside their event loop;
+# the long-running server code (api/, collectors/) may not.
+"scripts/**" = ["ASYNC"]
+"tests/**" = ["ASYNC"]
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"oracledb.connect".msg = "Blocking API: use the async pool (api.services.oracle.OraclePool, oracledb.create_pool_async)."
+"oracledb.create_pool".msg = "Blocking API: use oracledb.create_pool_async."
+"oracledb.init_oracle_client".msg = "Thick mode is not used: oracledb runs in thin mode."
 
 [tool.uv]

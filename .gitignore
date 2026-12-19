@@ -195,3 +195,9 @@ scripts/models/
 .claude/settings.local.json
 .claude/launch.json
 .codex
+.omo/
+.ckg/
+.smart_goal_state.json
+
+# Go terminal UI build output
+gotui/f1-telemetry-tui
