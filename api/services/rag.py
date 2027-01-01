@@ -262,7 +262,7 @@ class QueryUnderstanding:
 
         try:
             response = await self._ollama.chat(
-                model=settings.ollama_model,
+                model=settings.llm_model,
                 messages=[{"role": "user", "content": prompt}],
                 options={"temperature": 0.0},
                 think=False,
@@ -511,7 +511,7 @@ class ResponseGenerator:
             return self._stream_response(messages)
         else:
             response = await self._ollama.chat(
-                model=settings.ollama_model,
+                model=settings.llm_model,
                 messages=messages,
                 options={"temperature": 0.3},
                 think=False,
@@ -525,7 +525,7 @@ class ResponseGenerator:
             String chunks as they arrive from the LLM.
         """
         async for chunk in await self._ollama.chat(
-            model=settings.ollama_model,
+            model=settings.llm_model,
             messages=messages,
             options={"temperature": 0.3},
             think=False,

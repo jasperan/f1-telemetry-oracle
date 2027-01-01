@@ -5,15 +5,29 @@ from __future__ import annotations
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
 from api.config import settings
 from api.security import ALLOWED_ORIGINS
 from api.services.agent import RaceEngineerAgent
 from api.services.ollama import OllamaClient
+from api.services.openai_compat import LLMResponseError, OpenAICompatClient
 from api.services.oracle import OraclePool
 from api.services.rag import ContextAssembler, QueryUnderstanding, ResponseGenerator
+
+
+def build_llm_client() -> OllamaClient | OpenAICompatClient:
+    """Build the chat client for the configured provider (Ollama by default)."""
+    if settings.llm_provider == "muse-glimmer":
+        return OpenAICompatClient(
+            base_url=settings.muse_base_url,
+            timeout=settings.muse_timeout,
+            max_tokens=settings.muse_max_tokens,
+            reasoning_effort=settings.muse_reasoning_effort,
+        )
+    return OllamaClient(base_url=settings.ollama_base_url)
 
 
 @asynccontextmanager
@@ -27,18 +41,18 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     await pool.open()
     app.state.pool = pool
 
-    # Initialize Ollama + RAG services
-    ollama_client = OllamaClient(base_url=settings.ollama_base_url)
-    app.state.ollama_client = ollama_client
-    app.state.query_understanding = QueryUnderstanding(ollama_client=ollama_client)
+    # Initialize LLM + RAG services
+    llm_client = build_llm_client()
+    app.state.llm_client = llm_client
+    app.state.query_understanding = QueryUnderstanding(ollama_client=llm_client)
     app.state.context_assembler = ContextAssembler(oracle_pool=pool)
-    app.state.response_generator = ResponseGenerator(ollama_client=ollama_client)
-    app.state.agent = RaceEngineerAgent(pool=pool, ollama_client=ollama_client, model=settings.ollama_model)
+    app.state.response_generator = ResponseGenerator(ollama_client=llm_client)
+    app.state.agent = RaceEngineerAgent(pool=pool, ollama_client=llm_client, model=settings.llm_model)
 
     try:
         yield
     finally:
-        await ollama_client.close()
+        await llm_client.close()
         await pool.close()
 
 
@@ -85,6 +99,10 @@ def create_app() -> FastAPI:
     @app.get("/health")
     async def health() -> dict[str, str]:
         return {"status": "ok"}
+
+    @app.exception_handler(LLMResponseError)
+    async def llm_response_error(_request: Request, exc: LLMResponseError) -> JSONResponse:
+        return JSONResponse(status_code=502, content={"detail": str(exc)})
 
     return app
 

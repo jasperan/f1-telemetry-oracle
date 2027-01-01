@@ -28,6 +28,7 @@ from pydantic import BaseModel, Field, field_validator
 from api.config import settings
 from api.security import accept_if_origin_allowed
 from api.services.agent import AgenticError
+from api.services.openai_compat import LLMResponseError
 
 logger = logging.getLogger(__name__)
 
@@ -223,6 +224,9 @@ async def websocket_chat(websocket: WebSocket):
                     }
                 )
 
+            except LLMResponseError as exc:
+                logger.error("Chat WebSocket LLM error: %s", exc)
+                await websocket.send_json({"type": "error", "message": str(exc)})
             except Exception as exc:
                 logger.error("Chat WebSocket error: %s", exc, exc_info=True)
                 await websocket.send_json(
