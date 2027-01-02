@@ -133,7 +133,7 @@ docker compose exec api python scripts/seed_race_documents.py
 - Docker + Docker Compose
 - Python 3.12+ (uv recommended)
 - Node.js 20+
-- Ollama with `qwen3.5:35b-a3b` (for AI race engineer)
+- Ollama with `qwen3.5:35b-a3b` (for AI race engineer), or the optional Muse-Glimmer server below
 
 ### Backend
 
@@ -178,6 +178,28 @@ npm run dev    # http://localhost:3000
 ollama pull qwen3.5:35b-a3b
 ollama serve   # or use the Ollama container in docker-compose
 ```
+
+### Muse-Glimmer (optional AI Race Engineer model)
+
+Set `LLM_PROVIDER=muse-glimmer` to run the race engineer on
+[Muse-Glimmer 1.5 30B (Ora 1.9bpw)](https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-1.9bpw-OR)
+instead of Ollama. It is a text-only reasoning model and is **not** an Ollama
+model: it needs its own OpenAI-compatible server (ExLlamaV3 through TabbyAPI)
+with about 8.7 GB of free GPU memory. Point the API at it with `MUSE_BASE_URL`
+(default `http://127.0.0.1:8020/v1`, model `muse-glimmer`, no API key). Start
+the server on localhost with the name and port this option expects, for
+example `--served-model-name muse-glimmer --port 8020 --disable-auth true
+--max-seq-len 32768` and keep it bound to `127.0.0.1`; the model page's
+TabbyAPI example leaves a login on and uses a different port and model name.
+
+The option sends `reasoning_effort: "low"`, `max_tokens: 4096` and a 600 s
+timeout, with no sampling values (the server applies its own defaults). The
+answer is read from `content`; thinking in `reasoning_content` is never mixed
+into it. If thinking uses up `max_tokens`, the server returns HTTP 200 with
+`content: null` and `finish_reason: "length"`, and the API answers with a clear
+502 error asking you to raise `MUSE_MAX_TOKENS` or lower
+`MUSE_REASONING_EFFORT`. Embeddings, vector search and the ONNX models stay in
+Oracle. The default provider remains Ollama.
 
 ## Testing
 

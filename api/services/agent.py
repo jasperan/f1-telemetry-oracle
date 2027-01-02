@@ -229,7 +229,7 @@ class RaceEngineerAgent:
                     tools=TOOLS,
                 )
             except Exception as exc:
-                raise AgenticError(f"Ollama tool call failed: {exc}") from exc
+                raise AgenticError(f"LLM tool call failed: {exc}") from exc
 
             message = response.get("message", {})
             tool_calls = message.get("tool_calls")

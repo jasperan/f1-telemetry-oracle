@@ -1,3 +1,5 @@
+from typing import Literal
+
 from pydantic import Field
 from pydantic_settings import BaseSettings
 
@@ -11,6 +13,21 @@ class Settings(BaseSettings):
     # Ollama
     ollama_base_url: str = "http://localhost:11434"
     ollama_model: str = "qwen3.5:35b-a3b"
+
+    # LLM provider: "ollama" (default) or "muse-glimmer"
+    llm_provider: Literal["ollama", "muse-glimmer"] = "ollama"
+
+    # Muse-Glimmer -- OpenAI-compatible server (ExLlamaV3 via TabbyAPI), not an Ollama model
+    muse_base_url: str = "http://127.0.0.1:8020/v1"
+    muse_model: str = "muse-glimmer"
+    muse_timeout: float = 600.0
+    muse_max_tokens: int = 4096
+    muse_reasoning_effort: Literal["low", "medium", "high", "xhigh"] = "low"
+
+    @property
+    def llm_model(self) -> str:
+        """Model name for the selected provider."""
+        return self.muse_model if self.llm_provider == "muse-glimmer" else self.ollama_model
 
     # AI pipeline
     agentic_chat: bool = Field(
